@@ -70,27 +70,17 @@ a {
 
 .bg-glow {
   position: fixed;
-  border-radius: 50%;
-  filter: blur(110px);
+  inset: 0;
   z-index: -2;
   pointer-events: none;
-  opacity: 0.22;
+  background:
+    radial-gradient(520px circle at 8% 6%, rgba(56, 232, 255, 0.14), transparent 70%),
+    radial-gradient(480px circle at 92% 88%, rgba(16, 240, 160, 0.12), transparent 70%);
 }
 
-.bg-glow-1 {
-  width: 520px;
-  height: 520px;
-  background: var(--accent);
-  top: -180px;
-  left: -120px;
-}
-
+.bg-glow-1,
 .bg-glow-2 {
-  width: 460px;
-  height: 460px;
-  background: var(--accent-2);
-  bottom: 5%;
-  right: -140px;
+  display: none;
 }
 
 /* Scroll Progress */
@@ -109,8 +99,8 @@ a {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(7, 9, 14, 0.72);
-  backdrop-filter: blur(14px);
+  background: rgba(7, 9, 14, 0.86);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -191,7 +181,7 @@ a {
   border-radius: 10px;
   background: var(--surface);
   border: 1px solid var(--border);
-  display: flex;
+  display: none;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -284,7 +274,7 @@ a {
   height: 100%;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.65;
+  opacity: 0.85;
 }
 
 .hero-grid {
@@ -412,8 +402,9 @@ a {
 .flip-card-inner {
   position: relative;
   width: 100%;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .flip-card.is-flipped .flip-card-inner {
@@ -434,12 +425,11 @@ a {
 }
 
 .terminal-card {
-  background: rgba(10, 14, 22, 0.88);
+  background: rgba(10, 14, 22, 0.94);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   overflow: hidden;
-  backdrop-filter: blur(12px);
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
