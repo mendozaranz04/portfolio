@@ -1,0 +1,1914 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marione Ceazar M. Mendoza — Computer Science &amp; Intelligent Systems</title>
+  <meta
+    name="description"
+    content="Personal portfolio of Marione Ceazar M. Mendoza, BS Computer Science graduate specializing in Intelligent Systems at De La Salle University – Dasmariñas."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+:root {
+  --bg: #07090e;
+  --bg-elevated: #0c1018;
+  --surface: rgba(15, 20, 32, 0.78);
+  --surface-hover: rgba(20, 27, 43, 0.92);
+  --text: #e8eef7;
+  --muted: #93a1b8;
+  --accent: #38e8ff;
+  --accent-2: #10f0a0;
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(56, 232, 255, 0.35);
+  --radius: 16px;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Ambient Background */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background-image:
+    linear-gradient(rgba(56, 232, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 232, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 25%, #000 20%, transparent 75%);
+  pointer-events: none;
+}
+
+.bg-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(110px);
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.22;
+}
+
+.bg-glow-1 {
+  width: 520px;
+  height: 520px;
+  background: var(--accent);
+  top: -180px;
+  left: -120px;
+}
+
+.bg-glow-2 {
+  width: 460px;
+  height: 460px;
+  background: var(--accent-2);
+  bottom: 5%;
+  right: -140px;
+}
+
+/* Scroll Progress */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  z-index: 100;
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(7, 9, 14, 0.72);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.brand-mark {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  color: var(--bg);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  padding: 0.25rem 0.45rem;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+.nav-link {
+  font-size: 0.9rem;
+  color: var(--muted);
+  position: relative;
+  padding: 0.25rem 0;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text);
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.mobile-only {
+  display: none;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.icon-btn span {
+  width: 18px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.2s ease;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 0.92rem;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.82rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #041016;
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow: 0 8px 28px rgba(56, 232, 255, 0.22);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 10px 34px rgba(16, 240, 160, 0.3);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  border-color: var(--border-strong);
+  color: var(--accent);
+}
+
+/* Hero / Introduction */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  padding: 4.5rem 0 4rem;
+  overflow: hidden;
+}
+
+#neuralCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--accent-2);
+  background: rgba(16, 240, 160, 0.08);
+  border: 1px solid rgba(16, 240, 160, 0.25);
+  margin-bottom: 1.4rem;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 12px var(--accent-2);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.eyebrow {
+  font-size: 0.88rem;
+  color: var(--accent);
+  margin-bottom: 0.55rem;
+}
+
+.hero-title {
+  font-size: clamp(2.6rem, 5.6vw, 4.4rem);
+  font-weight: 700;
+  margin-bottom: 0.9rem;
+}
+
+.gradient-text {
+  background: linear-gradient(110deg, var(--accent) 0%, var(--accent-2) 60%, #7cf5ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-role {
+  font-size: clamp(0.92rem, 1.5vw, 1.05rem);
+  color: var(--accent-2);
+  margin-bottom: 1.25rem;
+  min-height: 1.6em;
+}
+
+.cursor {
+  display: inline-block;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.hero-subtitle {
+  max-width: 580px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+}
+
+.hero-subtitle strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.85rem;
+}
+
+.hero-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.social-link:hover {
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* Terminal Card (3D Flippable) */
+.flip-card {
+  perspective: 1200px;
+  cursor: pointer;
+  outline: none;
+}
+
+.flip-card:focus-visible .terminal-card {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(56, 232, 255, 0.2), var(--shadow);
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-card {
+  background: rgba(10, 14, 22, 0.88);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.flip-card:hover .terminal-card {
+  border-color: var(--border-strong);
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid var(--border);
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.red { background: #ff5f57; }
+.dot.yellow { background: #febc2e; }
+.dot.green { background: #28c840; }
+
+.terminal-title {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.flip-hint {
+  font-size: 0.72rem;
+  color: var(--accent);
+  background: rgba(56, 232, 255, 0.08);
+  border: 1px solid rgba(56, 232, 255, 0.22);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.flip-card:hover .flip-hint {
+  background: rgba(56, 232, 255, 0.16);
+}
+
+.terminal-body {
+  padding: 1.35rem 1.25rem;
+  font-size: 0.82rem;
+  line-height: 1.75;
+  overflow-x: auto;
+}
+
+.profile-photo-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 260px;
+  overflow: hidden;
+  background: #07090e;
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.profile-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1.15rem;
+  border-top: 1px solid var(--border);
+  background: rgba(10, 14, 22, 0.94);
+}
+
+.profile-name {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.profile-role {
+  font-size: 0.74rem;
+  color: var(--accent-2);
+}
+
+.tok-brace { color: #7e8ea8; }
+.tok-key { color: var(--accent); }
+.tok-str { color: #c7e8ff; }
+.tok-green { color: var(--accent-2); }
+.tok-bool { color: #ffb86c; }
+
+.terminal-footer {
+  padding: 0.75rem 1.25rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  background: rgba(56, 232, 255, 0.03);
+  display: flex;
+  gap: 0.5rem;
+}
+
+.prompt {
+  color: var(--accent-2);
+}
+
+/* Sections */
+.section {
+  padding: 5.5rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-header {
+  max-width: 680px;
+  margin-bottom: 2.75rem;
+}
+
+.section-index {
+  display: inline-block;
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-bottom: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+.section-header h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+  margin-bottom: 0.75rem;
+}
+
+.section-lead {
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+/* Bento Grid / About */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.bento-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.bento-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+  transform: translateY(-3px);
+}
+
+.bento-wide {
+  grid-column: span 2;
+}
+
+.card-tag {
+  font-size: 0.75rem;
+  color: var(--accent-2);
+  text-transform: lowercase;
+}
+
+.bento-card h3 {
+  font-size: 1.25rem;
+}
+
+.bento-card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.bento-card strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.muted-strong {
+  color: var(--text) !important;
+  font-weight: 500;
+}
+
+.edu-badge {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--accent-2);
+}
+
+/* Projects */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.filter-btn {
+  padding: 0.48rem 1rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  font-family: "JetBrains Mono", monospace;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.filter-btn.active {
+  background: rgba(56, 232, 255, 0.14);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.project-card.hidden {
+  display: none;
+}
+
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project-type {
+  font-size: 0.74rem;
+  color: var(--accent);
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(56, 232, 255, 0.08);
+  border: 1px solid rgba(56, 232, 255, 0.2);
+}
+
+.project-num {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.project-card h3 {
+  font-size: 1.25rem;
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 0.93rem;
+  flex: 1;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tags span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  padding: 0.2rem 0.58rem;
+  border-radius: 6px;
+}
+
+.project-links {
+  margin-top: 0.35rem;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent-2);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.link-arrow:hover {
+  gap: 0.6rem;
+  color: var(--accent);
+}
+
+.projects-footer {
+  margin-top: 2.25rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* Skills */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.skill-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.skill-group:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.skill-group-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.skill-icon {
+  font-size: 0.8rem;
+  color: var(--accent);
+  background: rgba(56, 232, 255, 0.08);
+  border: 1px solid rgba(56, 232, 255, 0.22);
+  padding: 0.35rem 0.55rem;
+  border-radius: 8px;
+}
+
+.skill-group h3 {
+  font-size: 1.15rem;
+}
+
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.skill-pills span {
+  font-size: 0.86rem;
+  padding: 0.42rem 0.82rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.skill-pills span:hover {
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+  background: rgba(16, 240, 160, 0.07);
+}
+
+/* Contact */
+.contact-card {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2.5rem;
+  background: linear-gradient(145deg, rgba(15, 20, 32, 0.92), rgba(8, 12, 20, 0.95));
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 2.5rem;
+  box-shadow: var(--shadow);
+}
+
+.contact-info h2 {
+  font-size: clamp(1.8rem, 3.2vw, 2.35rem);
+  margin-bottom: 0.85rem;
+}
+
+.contact-methods {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+}
+
+.contact-label {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+.contact-value {
+  font-size: 0.92rem;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.contact-value:hover {
+  color: var(--accent-2);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  background: rgba(7, 9, 14, 0.85);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(56, 232, 255, 0.12);
+}
+
+.form-note {
+  font-size: 0.78rem;
+  color: var(--accent-2);
+  min-height: 1.2em;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 0 2.5rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.back-top:hover {
+  color: var(--accent);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  padding: 0.75rem 1.15rem;
+  border-radius: 10px;
+  background: rgba(12, 16, 24, 0.95);
+  border: 1px solid var(--accent-2);
+  color: var(--accent-2);
+  font-size: 0.82rem;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 200;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 920px) {
+  .hero-grid,
+  .contact-card {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bento-wide {
+    grid-column: span 2;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-only {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: rgba(7, 9, 14, 0.96);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    gap: 1rem;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-wide {
+    grid-column: span 1;
+  }
+
+  .contact-card {
+    padding: 1.6rem;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a href="#introduction" class="brand" aria-label="Marione Mendoza Home">
+        <span class="brand-mark">&lt;M/&gt;</span>
+        <span class="brand-text">marione<span class="accent">.dev</span></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#introduction" class="nav-link active">Introduction</a></li>
+        <li><a href="#about" class="nav-link">My Abouts</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a
+          href="mailto:mendozaranz04@gmail.com"
+          class="btn btn-sm btn-ghost desktop-only"
+        >
+          Email Me
+        </a>
+        <button
+          id="menuToggle"
+          class="icon-btn mobile-only"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Introduction -->
+    <section id="introduction" class="hero section-observer">
+      <canvas id="neuralCanvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Open to Opportunities · CS Graduate</span>
+          </div>
+
+          <p class="eyebrow mono">// hello_world — I am</p>
+          <h1 class="hero-title">
+            Marione Ceazar<br />
+            <span class="gradient-text">M. Mendoza</span>
+          </h1>
+
+          <p class="hero-role mono">
+            &gt; <span id="typedRole">Intelligent Systems &amp; Software Developer</span><span class="cursor" aria-hidden="true">_</span>
+          </p>
+
+          <p class="hero-subtitle">
+            Bachelor of Science in Computer Science graduate specializing in
+            <strong>Intelligent Systems</strong> at
+            <strong>De La Salle University – Dasmariñas</strong>. I design smart,
+            reliable, and visually sharp software that turns complex problems into
+            intuitive experiences.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Let's Connect</a>
+          </div>
+
+          <div class="hero-socials">
+            <a
+              href="https://github.com/mendozaranz04"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="GitHub profile"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/marione-mendoza/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="LinkedIn profile"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href="mailto:mendozaranz04@gmail.com"
+              class="social-link"
+              aria-label="Send email"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-10 6L2 7" />
+              </svg>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Flippable Profile Card -->
+        <aside
+          class="flip-card reveal"
+          id="profileFlipCard"
+          role="button"
+          tabindex="0"
+          aria-pressed="false"
+          aria-label="Flip card to view Marione Mendoza's profile picture"
+        >
+          <div class="flip-card-inner">
+            <!-- Front: profile.json -->
+            <div class="terminal-card flip-face flip-front">
+              <div class="terminal-header">
+                <div class="terminal-dots" aria-hidden="true">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                </div>
+                <span class="terminal-title mono">profile.json</span>
+                <span class="flip-hint mono" aria-hidden="true">Flip ↻</span>
+              </div>
+              <pre class="terminal-body mono"><code><span class="tok-brace">{</span>
+  <span class="tok-key">"name"</span>: <span class="tok-str">"Marione Ceazar M. Mendoza"</span>,
+  <span class="tok-key">"degree"</span>: <span class="tok-str">"BS Computer Science"</span>,
+  <span class="tok-key">"track"</span>: <span class="tok-str">"Intelligent Systems"</span>,
+  <span class="tok-key">"school"</span>: <span class="tok-str">"DLSU - Dasmariñas"</span>,
+  <span class="tok-key">"focus"</span>: [
+    <span class="tok-str">"AI &amp; Machine Learning"</span>,
+    <span class="tok-str">"Full-Stack Web Apps"</span>,
+    <span class="tok-str">"Problem Solving"</span>
+  ],
+  <span class="tok-key">"status"</span>: <span class="tok-green">"ready_to_build"</span>,
+  <span class="tok-key">"coffee"</span>: <span class="tok-bool">true</span>
+<span class="tok-brace">}</span></code></pre>
+              <div class="terminal-footer mono">
+                <span class="prompt">$</span>
+                <span>click card to flip → photo</span>
+              </div>
+            </div>
+
+            <!-- Back: Profile Picture -->
+            <div class="terminal-card flip-face flip-back">
+              <div class="terminal-header">
+                <div class="terminal-dots" aria-hidden="true">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                </div>
+                <span class="terminal-title mono">profile.jpg</span>
+                <span class="flip-hint mono" aria-hidden="true">Flip ↻</span>
+              </div>
+              <div class="profile-photo-wrap">
+                <img
+                  src="profile.jpg"
+                  alt="Marione Ceazar M. Mendoza"
+                  class="profile-photo"
+                />
+              </div>
+              <div class="profile-caption">
+                <span class="profile-name">Marione Ceazar M. Mendoza</span>
+                <span class="profile-role mono">Intelligent Systems</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. My Abouts -->
+    <section id="about" class="section section-observer">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">01 // MY ABOUTS</span>
+          <h2>Curious mind, engineered solutions.</h2>
+          <p class="section-lead">
+            A quick look into my background, academic foundation, and how I approach building technology.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide reveal">
+            <div class="card-tag mono">whoami</div>
+            <h3>Building where intelligence meets clean engineering.</h3>
+            <p>
+              I'm <strong>Marione Ceazar M. Mendoza</strong>, a Computer Science graduate from
+              <strong>De La Salle University – Dasmariñas</strong> with a specialization in
+              <strong>Intelligent Systems</strong>. I enjoy translating ideas into functional,
+              well-architected applications—whether it involves machine learning pipelines,
+              data-driven systems, or responsive web interfaces.
+            </p>
+            <p>
+              Driven by curiosity and continuous learning, I'm excited to contribute to teams
+              that value thoughtful design, clean code, and real-world impact.
+            </p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="card-tag mono">education</div>
+            <h3>De La Salle University – Dasmariñas</h3>
+            <p class="muted-strong">Bachelor of Science in Computer Science</p>
+            <p>Specialization in <strong>Intelligent Systems</strong></p>
+            <div class="edu-badge mono">
+              <span class="dot green"></span> Graduate
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="card-tag mono">focus.01</div>
+            <h3>Intelligent Systems</h3>
+            <p>
+              Exploring machine learning, computer vision, NLP, and smart automation to build software that adapts and assists.
+            </p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="card-tag mono">focus.02</div>
+            <h3>Software Development</h3>
+            <p>
+              Crafting maintainable full-stack applications with modern web technologies, REST APIs, and intuitive dark-first UIs.
+            </p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="card-tag mono">focus.03</div>
+            <h3>Mindset</h3>
+            <p>
+              Analytical problem-solver, fast learner, and collaborative team player who cares about the tiny details users actually feel.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Projects -->
+    <section id="projects" class="section section-observer">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">02 // PROJECTS</span>
+          <h2>Selected Work &amp; Experiments</h2>
+          <p class="section-lead">
+            A curated showcase of projects across intelligent systems, web engineering, and developer tools.
+            Swap in your exact repository links anytime.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by category">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="ai" role="tab" aria-selected="false">Intelligent Systems</button>
+          <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; Software</button>
+          <button class="filter-btn" data-filter="tools" role="tab" aria-selected="false">Tools &amp; APIs</button>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal" data-category="ai">
+            <div class="project-top">
+              <span class="project-type mono">AI / ML</span>
+              <span class="project-num mono">01</span>
+            </div>
+            <h3>Intelligent Classification System</h3>
+            <p>
+              An end-to-end machine learning pipeline for automated data classification with
+              model evaluation metrics, preprocessing utilities, and an interactive prediction interface.
+            </p>
+            <div class="tags">
+              <span>Python</span>
+              <span>Scikit-learn</span>
+              <span>Pandas</span>
+              <span>Flask</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/mendozaranz04" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                View on GitHub <span>↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="ai">
+            <div class="project-top">
+              <span class="project-type mono">Computer Vision</span>
+              <span class="project-num mono">02</span>
+            </div>
+            <h3>Smart Vision Detection App</h3>
+            <p>
+              Real-time object detection and visual analysis workflow designed to extract
+              structured insights from image and video streams with fast inference.
+            </p>
+            <div class="tags">
+              <span>Python</span>
+              <span>OpenCV</span>
+              <span>Deep Learning</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/mendozaranz04" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                View on GitHub <span>↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="web">
+            <div class="project-top">
+              <span class="project-type mono">Full-Stack Web</span>
+              <span class="project-num mono">03</span>
+            </div>
+            <h3>Interactive Portfolio Platform</h3>
+            <p>
+              A sleek, dark-themed personal showcase featuring an interactive neural canvas,
+              terminal-inspired developer card, filterable projects, and smooth micro-interactions.
+            </p>
+            <div class="tags">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+              <span>Canvas API</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/mendozaranz04" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                View on GitHub <span>↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="web">
+            <div class="project-top">
+              <span class="project-type mono">Web App</span>
+              <span class="project-num mono">04</span>
+            </div>
+            <h3>Task &amp; Workflow Dashboard</h3>
+            <p>
+              Responsive web application for organizing projects, tracking milestones, and
+              visualizing progress with clean state management and keyboard-friendly UX.
+            </p>
+            <div class="tags">
+              <span>React</span>
+              <span>TypeScript</span>
+              <span>Tailwind CSS</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/mendozaranz04" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                View on GitHub <span>↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="tools">
+            <div class="project-top">
+              <span class="project-type mono">API / Backend</span>
+              <span class="project-num mono">05</span>
+            </div>
+            <h3>RESTful Data Service</h3>
+            <p>
+              Lightweight backend service providing structured endpoints, input validation,
+              and clean JSON responses for rapid frontend integration.
+            </p>
+            <div class="tags">
+              <span>Node.js</span>
+              <span>Express</span>
+              <span>REST API</span>
+              <span>SQL</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/mendozaranz04" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                View on GitHub <span>↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="tools">
+            <div class="project-top">
+              <span class="project-type mono">Automation</span>
+              <span class="project-num mono">06</span>
+            </div>
+            <h3>Developer Utility Scripts</h3>
+            <p>
+              A collection of CLI helpers and automation scripts that streamline file processing,
+              dataset cleanup, and repetitive development tasks.
+            </p>
+            <div class="tags">
+              <span>Python</span>
+              <span>Git</span>
+              <span>CLI</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/mendozaranz04" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                View on GitHub <span>↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="projects-footer reveal">
+          <a
+            href="https://github.com/mendozaranz04"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary"
+          >
+            See more on GitHub (@mendozaranz04) ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Skills -->
+    <section id="skills" class="section section-observer">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">03 // SKILLS</span>
+          <h2>Technical Stack &amp; Capabilities</h2>
+          <p class="section-lead">
+            The languages, frameworks, and tools I use to turn concepts into working software.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group reveal">
+            <div class="skill-group-header">
+              <span class="skill-icon mono">{AI}</span>
+              <h3>Intelligent Systems &amp; Data</h3>
+            </div>
+            <div class="skill-pills">
+              <span>Machine Learning</span>
+              <span>Deep Learning</span>
+              <span>Computer Vision</span>
+              <span>NLP</span>
+              <span>Data Preprocessing</span>
+              <span>Model Evaluation</span>
+              <span>Pandas</span>
+              <span>NumPy</span>
+              <span>Scikit-learn</span>
+            </div>
+          </div>
+
+          <div class="skill-group reveal">
+            <div class="skill-group-header">
+              <span class="skill-icon mono">&lt;/&gt;</span>
+              <h3>Programming Languages</h3>
+            </div>
+            <div class="skill-pills">
+              <span>Python</span>
+              <span>JavaScript</span>
+              <span>TypeScript</span>
+              <span>Java</span>
+              <span>C++</span>
+              <span>SQL</span>
+              <span>HTML5</span>
+              <span>CSS3</span>
+            </div>
+          </div>
+
+          <div class="skill-group reveal">
+            <div class="skill-group-header">
+              <span class="skill-icon mono">[UI]</span>
+              <h3>Web &amp; Frameworks</h3>
+            </div>
+            <div class="skill-pills">
+              <span>React</span>
+              <span>Node.js</span>
+              <span>Express</span>
+              <span>Flask</span>
+              <span>REST APIs</span>
+              <span>Responsive Design</span>
+              <span>UI/UX Fundamentals</span>
+            </div>
+          </div>
+
+          <div class="skill-group reveal">
+            <div class="skill-group-header">
+              <span class="skill-icon mono">$_</span>
+              <h3>Tools &amp; Workflow</h3>
+            </div>
+            <div class="skill-pills">
+              <span>Git &amp; GitHub</span>
+              <span>VS Code</span>
+              <span>Jupyter Notebook</span>
+              <span>Linux / CLI</span>
+              <span>Database Design</span>
+              <span>Debugging &amp; Testing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contact -->
+    <section id="contact" class="section section-observer">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-info">
+            <span class="section-index mono">04 // CONTACT</span>
+            <h2>Let's build something smart together.</h2>
+            <p class="section-lead">
+              Whether you're hiring for a software or AI role, want to collaborate on a project,
+              or just want to connect — my inbox is open.
+            </p>
+
+            <div class="contact-methods">
+              <div class="contact-item">
+                <div>
+                  <span class="contact-label mono">EMAIL</span>
+                  <a href="mailto:mendozaranz04@gmail.com" class="contact-value">
+                    mendozaranz04@gmail.com
+                  </a>
+                </div>
+                <button id="copyEmailBtn" class="btn btn-sm btn-ghost" type="button">
+                  Copy
+                </button>
+              </div>
+
+              <div class="contact-item">
+                <div>
+                  <span class="contact-label mono">GITHUB</span>
+                  <a
+                    href="https://github.com/mendozaranz04"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-value"
+                  >
+                    github.com/mendozaranz04
+                  </a>
+                </div>
+                <a
+                  href="https://github.com/mendozaranz04"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm btn-ghost"
+                >
+                  Open ↗
+                </a>
+              </div>
+
+              <div class="contact-item">
+                <div>
+                  <span class="contact-label mono">LINKEDIN</span>
+                  <a
+                    href="https://www.linkedin.com/in/marione-mendoza/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-value"
+                  >
+                    linkedin.com/in/marione-mendoza
+                  </a>
+                </div>
+                <a
+                  href="https://www.linkedin.com/in/marione-mendoza/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm btn-ghost"
+                >
+                  Open ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form id="contactForm" class="contact-form">
+            <div class="form-group">
+              <label for="name" class="mono">name</label>
+              <input id="name" name="name" type="text" placeholder="Jane Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="email" class="mono">email</label>
+              <input id="email" name="email" type="email" placeholder="jane@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="message" class="mono">message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                placeholder="Tell me about the role, project, or idea..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              Send Message →
+            </button>
+            <p id="formNote" class="form-note mono" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="mono">
+        © <span id="year"></span> Marione Ceazar M. Mendoza · Built with curiosity &amp; code.
+      </p>
+      <a href="#introduction" class="mono back-top">↑ back_to_top</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+
+  <script>
+// Footer year
+const yearEl = document.getElementById("year");
+if (yearEl) {
+  yearEl.textContent = new Date().getFullYear();
+}
+
+// 3D Profile Flip Card
+const profileFlipCard = document.getElementById("profileFlipCard");
+if (profileFlipCard) {
+  const toggleFlip = () => {
+    const flipped = profileFlipCard.classList.toggle("is-flipped");
+    profileFlipCard.setAttribute("aria-pressed", String(flipped));
+  };
+
+  profileFlipCard.addEventListener("click", toggleFlip);
+  profileFlipCard.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleFlip();
+    }
+  });
+}
+
+// Mobile menu toggle
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle?.addEventListener("click", () => {
+  const isOpen = navLinks?.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+});
+
+navLinks?.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle?.setAttribute("aria-expanded", "false");
+  });
+});
+
+// Scroll progress bar & active nav link
+const scrollProgress = document.getElementById("scrollProgress");
+const sections = document.querySelectorAll(".section-observer");
+const navLinkItems = document.querySelectorAll(".nav-link");
+
+window.addEventListener("scroll", () => {
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+  if (scrollProgress) {
+    scrollProgress.style.width = `${pct}%`;
+  }
+
+  let currentId = "introduction";
+  sections.forEach((sec) => {
+    const top = sec.offsetTop - 140;
+    if (window.scrollY >= top) {
+      currentId = sec.id;
+    }
+  });
+
+  navLinkItems.forEach((link) => {
+    link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+  });
+}, { passive: true });
+
+// Scroll reveal animation
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.12 }
+);
+
+document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+// Project filtering
+const filterBtns = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".project-card");
+
+filterBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const filter = btn.dataset.filter;
+    filterBtns.forEach((b) => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+    });
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+
+    projectCards.forEach((card) => {
+      const match = filter === "all" || card.dataset.category === filter;
+      card.classList.toggle("hidden", !match);
+    });
+  });
+});
+
+// Toast helper
+const toast = document.getElementById("toast");
+let toastTimer;
+
+function showToast(message) {
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+// Copy email button
+const copyEmailBtn = document.getElementById("copyEmailBtn");
+copyEmailBtn?.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText("mendozaranz04@gmail.com");
+    showToast("Email copied: mendozaranz04@gmail.com");
+  } catch {
+    showToast("Email: mendozaranz04@gmail.com");
+  }
+});
+
+// Contact form (opens mail client with pre-filled details)
+const contactForm = document.getElementById("contactForm");
+const formNote = document.getElementById("formNote");
+
+contactForm?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+  const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+  window.location.href = `mailto:mendozaranz04@gmail.com?subject=${subject}&body=${body}`;
+
+  if (formNote) {
+    formNote.textContent = "Opening your email client with your message...";
+  }
+  showToast("Ready to send via your email app!");
+  contactForm.reset();
+});
+
+// Subtle neural constellation canvas in hero
+const canvas = document.getElementById("neuralCanvas");
+if (canvas) {
+  const ctx = canvas.getContext("2d");
+  let width = 0;
+  let height = 0;
+  let nodes = [];
+  const mouse = { x: -999, y: -999 };
+
+  function resize() {
+    width = canvas.width = canvas.offsetWidth;
+    height = canvas.height = canvas.offsetHeight;
+    const count = Math.min(52, Math.floor((width * height) / 22000));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 1.8 + 1,
+    }));
+  }
+
+  window.addEventListener("resize", resize);
+  canvas.parentElement?.addEventListener("mousemove", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  });
+  canvas.parentElement?.addEventListener("mouseleave", () => {
+    mouse.x = -999;
+    mouse.y = -999;
+  });
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      a.x += a.vx;
+      a.y += a.vy;
+
+      if (a.x < 0 || a.x > width) a.vx *= -1;
+      if (a.y < 0 || a.y > height) a.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(56, 232, 255, 0.55)";
+      ctx.fill();
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 130) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = `rgba(56, 232, 255, ${0.14 * (1 - dist / 130)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+
+      const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+      if (md < 160) {
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.strokeStyle = `rgba(16, 240, 160, ${0.28 * (1 - md / 160)})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  draw();
+}
+
+</script>
+</body>
+</html>
+
