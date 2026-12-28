@@ -1829,28 +1829,23 @@ if (canvas) {
   const ctx = canvas.getContext("2d", { alpha: true });
   let width = 0;
   let height = 0;
+  let lastResizeWidth = 0;
+  let lastResizeHeight = 0;
   let nodes = [];
   let pulses = [];
   let isVisible = true;
   let rafId = null;
   let lastTime = 0;
   const mouse = { x: -999, y: -999, active: false };
+  const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
 
   const MAX_DIST = 145;
   const MAX_DIST_SQ = MAX_DIST * MAX_DIST;
   const MOUSE_DIST = 190;
   const MOUSE_DIST_SQ = MOUSE_DIST * MOUSE_DIST;
 
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    width = canvas.offsetWidth || window.innerWidth;
-    height = canvas.offsetHeight || window.innerHeight;
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const count = Math.min(58, Math.max(28, Math.floor((width * height) / 19000)));
-    nodes = Array.from({ length: count }, (_, idx) => {
+  function createNodes(count) {
+    return Array.from({ length: count }, (_, idx) => {
       const depth = 0.65 + Math.random() * 0.6;
       const isEmerald = idx % 3 === 0;
       return {
@@ -1866,6 +1861,49 @@ if (canvas) {
     });
   }
 
+  function resize(force = false) {
+    const newWidth = canvas.offsetWidth || window.innerWidth;
+    const newHeight = canvas.offsetHeight || window.innerHeight;
+
+    // Ignore mobile address-bar height jitters during vertical scrolling
+    if (
+      !force &&
+      lastResizeWidth > 0 &&
+      Math.abs(newWidth - lastResizeWidth) < 2 &&
+      Math.abs(newHeight - lastResizeHeight) < 150
+    ) {
+      return;
+    }
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const prevWidth = width || newWidth;
+    const prevHeight = height || newHeight;
+    width = lastResizeWidth = newWidth;
+    height = lastResizeHeight = newHeight;
+
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const targetCount = Math.min(58, Math.max(24, Math.floor((width * height) / 19000)));
+    if (nodes.length === 0) {
+      nodes = createNodes(targetCount);
+    } else {
+      // Smoothly rescale existing nodes instead of resetting them
+      const sx = width / prevWidth;
+      const sy = height / prevHeight;
+      for (let i = 0; i < nodes.length; i++) {
+        nodes[i].x *= sx;
+        nodes[i].y *= sy;
+      }
+      if (nodes.length < targetCount) {
+        nodes.push(...createNodes(targetCount - nodes.length));
+      } else if (nodes.length > targetCount) {
+        nodes.length = targetCount;
+      }
+    }
+  }
+
   function spawnPulse(x, y) {
     if (pulses.length > 5) pulses.shift();
     pulses.push({ x, y, r: 8, maxR: 280, alpha: 0.7 });
@@ -1877,7 +1915,7 @@ if (canvas) {
       return;
     }
 
-    const dt = lastTime ? Math.min((now - lastTime) / 16.67, 2) : 1;
+    const dt = lastTime ? Math.min((now - lastTime) / 16.67, 1.5) : 1;
     lastTime = now;
 
     ctx.clearRect(0, 0, width, height);
@@ -2006,17 +2044,19 @@ if (canvas) {
   const heroEl = canvas.parentElement;
   if (heroEl) {
     heroObserver.observe(heroEl);
-    heroEl.addEventListener("mousemove", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-      mouse.active = true;
-    }, { passive: true });
-    heroEl.addEventListener("mouseleave", () => {
-      mouse.active = false;
-      mouse.x = -999;
-      mouse.y = -999;
-    });
+    if (!isCoarsePointer) {
+      heroEl.addEventListener("mousemove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+        mouse.active = true;
+      }, { passive: true });
+      heroEl.addEventListener("mouseleave", () => {
+        mouse.active = false;
+        mouse.x = -999;
+        mouse.y = -999;
+      });
+    }
     heroEl.addEventListener("click", (e) => {
       if (e.target.closest("a, button, .flip-card")) return;
       const rect = canvas.getBoundingClientRect();
@@ -2024,10 +2064,14 @@ if (canvas) {
     });
   }
 
+  let resizeTimer;
   document.addEventListener("visibilitychange", startLoop);
-  window.addEventListener("resize", resize, { passive: true });
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => resize(false), 120);
+  }, { passive: true });
 
-  resize();
+  resize(true);
   startLoop();
   setTimeout(() => spawnPulse(width * 0.35, height * 0.45), 350);
 }
